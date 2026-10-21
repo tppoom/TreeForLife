@@ -293,6 +293,83 @@ export const aftercareCheckins = pgTable("aftercare_checkins", {
   index("aftercare_due_idx").on(table.dueDate, table.answer),
 ]);
 
+// AI System Settings & Monthly Budget Cap (Phase 2)
+export const aiSettings = pgTable("ai_settings", {
+  id: text("id").primaryKey().default("default"),
+  monthlyBudgetThb: numeric("monthly_budget_thb", { precision: 10, scale: 2 }).notNull().default("1000.00"),
+  isKillSwitchActive: boolean("is_kill_switch_active").notNull().default(false),
+  alertThresholdPercent: integer("alert_threshold_percent").notNull().default(80),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+// AI Usage Logs (Phase 2)
+export const aiUsageLogs = pgTable("ai_usage_logs", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+  guestToken: text("guest_token"),
+  feature: text("feature").notNull(), // 'assistant' | 'doctor' | 'planner' | 'budget'
+  model: text("model").notNull(),
+  promptTokens: integer("prompt_tokens").notNull().default(0),
+  completionTokens: integer("completion_tokens").notNull().default(0),
+  estimatedCostThb: numeric("estimated_cost_thb", { precision: 8, scale: 4 }).notNull().default("0"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [
+  index("ai_usage_logs_user_idx").on(table.userId),
+  index("ai_usage_logs_created_idx").on(table.createdAt),
+]);
+
+// Landscape & Custom Quotes (Phase 3)
+export const quotes = pgTable("quotes", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+  guestToken: text("guest_token"),
+  customerName: text("customer_name").notNull(),
+  phone: text("phone").notNull(),
+  lineId: text("line_id"),
+  spaceType: text("space_type").notNull(), // 'balcony' | 'indoor' | 'courtyard' | 'commercial'
+  budgetRange: text("budget_range").notNull(), // '<5000' | '5000-15000' | '15000-50000' | '>50000'
+  approxDimensions: text("approx_dimensions"),
+  sunlightDirection: text("sunlight_direction"), // 'north' | 'south' | 'east' | 'west' | 'shaded'
+  notes: text("notes"),
+  imageUrls: jsonb("image_urls").$type<string[]>().default([]).notNull(),
+  status: text("status").notNull().default("pending"), // 'pending' | 'reviewed' | 'quoted' | 'closed'
+  adminNotes: text("admin_notes"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [
+  index("quotes_status_idx").on(table.status),
+  index("quotes_created_idx").on(table.createdAt),
+]);
+
+// Botanical Community Posts (Phase 3)
+export const communityPosts = pgTable("community_posts", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+  authorName: text("author_name").notNull(),
+  speciesId: uuid("species_id").references(() => species.id, { onDelete: "set null" }),
+  plantNickname: text("plant_nickname"),
+  title: text("title").notNull(),
+  content: text("content").notNull(),
+  imageUrl: text("image_url"),
+  likesCount: integer("likes_count").notNull().default(0),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [
+  index("community_posts_created_idx").on(table.createdAt),
+  index("community_posts_species_idx").on(table.speciesId),
+]);
+
+// Green Club Member Points & Loyalty (Phase 3)
+export const memberPoints = pgTable("member_points", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }).unique(),
+  totalPoints: integer("total_points").notNull().default(0),
+  tier: text("tier").notNull().default("sprout"), // 'sprout' | 'leaf' | 'blooming' | 'canopy'
+  pointsHistory: jsonb("points_history").$type<Array<{ action: string; points: number; date: string }>>().default([]).notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [
+  index("member_points_user_idx").on(table.userId),
+]);
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   userPlants: many(userPlants),
@@ -447,3 +524,18 @@ export type NewLineEventSeen = InferInsertModel<typeof lineEventsSeen>;
 
 export type AftercareCheckin = InferSelectModel<typeof aftercareCheckins>;
 export type NewAftercareCheckin = InferInsertModel<typeof aftercareCheckins>;
+
+export type AiSetting = InferSelectModel<typeof aiSettings>;
+export type NewAiSetting = InferInsertModel<typeof aiSettings>;
+
+export type AiUsageLog = InferSelectModel<typeof aiUsageLogs>;
+export type NewAiUsageLog = InferInsertModel<typeof aiUsageLogs>;
+
+export type Quote = InferSelectModel<typeof quotes>;
+export type NewQuote = InferInsertModel<typeof quotes>;
+
+export type CommunityPost = InferSelectModel<typeof communityPosts>;
+export type NewCommunityPost = InferInsertModel<typeof communityPosts>;
+
+export type MemberPoint = InferSelectModel<typeof memberPoints>;
+export type NewMemberPoint = InferInsertModel<typeof memberPoints>;

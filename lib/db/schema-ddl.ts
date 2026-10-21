@@ -215,6 +215,67 @@ CREATE TABLE IF NOT EXISTS aftercare_checkins (
   CONSTRAINT aftercare_unique UNIQUE (user_plant_id, day_mark)
 );
 
+CREATE TABLE IF NOT EXISTS ai_settings (
+  id TEXT PRIMARY KEY DEFAULT 'default',
+  monthly_budget_thb NUMERIC(10, 2) NOT NULL DEFAULT 1000.00,
+  is_kill_switch_active BOOLEAN NOT NULL DEFAULT FALSE,
+  alert_threshold_percent INTEGER NOT NULL DEFAULT 80,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS ai_usage_logs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE SET NULL,
+  guest_token TEXT,
+  feature TEXT NOT NULL,
+  model TEXT NOT NULL,
+  prompt_tokens INTEGER NOT NULL DEFAULT 0,
+  completion_tokens INTEGER NOT NULL DEFAULT 0,
+  estimated_cost_thb NUMERIC(8, 4) NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS quotes (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE SET NULL,
+  guest_token TEXT,
+  customer_name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  line_id TEXT,
+  space_type TEXT NOT NULL,
+  budget_range TEXT NOT NULL,
+  approx_dimensions TEXT,
+  sunlight_direction TEXT,
+  notes TEXT,
+  image_urls JSONB NOT NULL DEFAULT '[]'::jsonb,
+  status TEXT NOT NULL DEFAULT 'pending',
+  admin_notes TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS community_posts (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE SET NULL,
+  author_name TEXT NOT NULL,
+  species_id UUID REFERENCES species(id) ON DELETE SET NULL,
+  plant_nickname TEXT,
+  title TEXT NOT NULL,
+  content TEXT NOT NULL,
+  image_url TEXT,
+  likes_count INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS member_points (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE UNIQUE,
+  total_points INTEGER NOT NULL DEFAULT 0,
+  tier TEXT NOT NULL DEFAULT 'sprout',
+  points_history JSONB NOT NULL DEFAULT '[]'::jsonb,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 CREATE INDEX IF NOT EXISTS user_plants_user_idx   ON user_plants (user_id)     WHERE is_active;
 CREATE INDEX IF NOT EXISTS user_plants_guest_idx  ON user_plants (guest_token) WHERE is_active;
 CREATE INDEX IF NOT EXISTS care_tasks_due_idx     ON care_tasks (due_date, status);
@@ -227,6 +288,13 @@ CREATE INDEX IF NOT EXISTS push_subscriptions_user_idx   ON push_subscriptions (
 CREATE INDEX IF NOT EXISTS push_subscriptions_guest_idx  ON push_subscriptions (guest_token);
 CREATE INDEX IF NOT EXISTS notifications_log_month_idx   ON notifications_log (channel, sent_at);
 CREATE INDEX IF NOT EXISTS aftercare_due_idx             ON aftercare_checkins (due_date, answer);
+CREATE INDEX IF NOT EXISTS ai_usage_logs_user_idx        ON ai_usage_logs (user_id);
+CREATE INDEX IF NOT EXISTS ai_usage_logs_created_idx     ON ai_usage_logs (created_at);
+CREATE INDEX IF NOT EXISTS quotes_status_idx             ON quotes (status);
+CREATE INDEX IF NOT EXISTS quotes_created_idx            ON quotes (created_at);
+CREATE INDEX IF NOT EXISTS community_posts_created_idx   ON community_posts (created_at);
+CREATE INDEX IF NOT EXISTS community_posts_species_idx   ON community_posts (species_id);
+CREATE INDEX IF NOT EXISTS member_points_user_idx        ON member_points (user_id);
 
 -- Additive migrations for existing databases (ADR-03)
 ALTER TABLE species ADD COLUMN IF NOT EXISTS search_text TEXT;
