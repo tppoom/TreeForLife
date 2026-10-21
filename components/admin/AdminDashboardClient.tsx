@@ -25,6 +25,8 @@ import {
   Tag,
   Edit3,
   Layers,
+  ClipboardList,
+  Sparkles,
 } from "lucide-react";
 import { formatLineMessage, type InquiryIntent } from "@/lib/line/formatters";
 import { apiErrorMessage } from "@/lib/http/api-error-message";
@@ -506,6 +508,20 @@ export function AdminDashboardClient({
           >
             <Layers className="w-4 h-4" />
             <span>คลังพันธุ์ไม้ (CMS)</span>
+          </Link>
+          <Link
+            href="/admin/quotes"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-700 transition min-h-[44px]"
+          >
+            <ClipboardList className="w-4 h-4" />
+            <span>{locale === "th" ? "ใบเสนอราคาจัดสวน" : "Quotes"}</span>
+          </Link>
+          <Link
+            href="/admin/ai-budget"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-700 transition min-h-[44px]"
+          >
+            <Sparkles className="w-4 h-4 text-emerald-500" />
+            <span>{locale === "th" ? "งบ AI" : "AI Budget"}</span>
           </Link>
           <Link
             href="/search"

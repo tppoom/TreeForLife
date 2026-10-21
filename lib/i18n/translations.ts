@@ -23,6 +23,13 @@ export interface TranslationDictionary {
     close_menu: string;
     ask_shop_line: string;
     brand_tagline: string;
+    assistant: string;
+    doctor: string;
+    planner: string;
+    budget: string;
+    quote: string;
+    community: string;
+    club: string;
   };
   roles: {
     guest: string;
@@ -346,6 +353,13 @@ export const translations: Record<Locale, TranslationDictionary> = {
       close_menu: "ปิดเมนู",
       ask_shop_line: "ทักถามร้าน",
       brand_tagline: "ร้านคัดพิเศษ & ผู้ช่วยดูแล",
+      assistant: "ผู้ช่วย AI",
+      doctor: "หมอต้นไม้",
+      planner: "จัดมุมห้อง",
+      budget: "จัดตามงบ",
+      quote: "ขอใบเสนอราคา",
+      community: "คอมมูนิตี้",
+      club: "Green Club",
     },
     roles: {
       guest: "ผู้เยี่ยมชม (Guest)",
@@ -667,6 +681,13 @@ export const translations: Record<Locale, TranslationDictionary> = {
       close_menu: "Close menu",
       ask_shop_line: "Ask Shop",
       brand_tagline: "Boutique & Care",
+      assistant: "AI Assistant",
+      doctor: "Plant Doctor",
+      planner: "Space Planner",
+      budget: "Budget Bundler",
+      quote: "Landscape Quote",
+      community: "Community",
+      club: "Green Club",
     },
     roles: {
       guest: "Guest",

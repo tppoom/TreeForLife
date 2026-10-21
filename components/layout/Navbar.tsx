@@ -19,6 +19,10 @@ import {
   MessageCircle,
   Sparkles,
   Layers,
+  Bot,
+  Stethoscope,
+  ClipboardList,
+  Users,
 } from "lucide-react";
 import { isDemoMode } from "@/lib/config/app-mode";
 import { useApp, type UserRole } from "@/lib/context/AppContext";
@@ -108,6 +112,10 @@ export function Navbar() {
   const navLinks = [
     { href: "/search", label: t("nav.catalog"), icon: BookOpen },
     { href: "/collections", label: t("nav.collections"), icon: Layers },
+    { href: "/assistant", label: t("nav.assistant"), icon: Bot },
+    { href: "/doctor", label: t("nav.doctor"), icon: Stethoscope },
+    { href: "/quote", label: t("nav.quote"), icon: ClipboardList },
+    { href: "/community", label: t("nav.community"), icon: Users },
     { href: "/garden", label: t("nav.garden"), icon: Sprout },
     { href: "/today", label: t("nav.today"), icon: CalendarCheck },
     { href: "/search?fav=true", label: t("nav.favorites"), icon: Heart },

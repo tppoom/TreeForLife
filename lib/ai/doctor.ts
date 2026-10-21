@@ -61,7 +61,7 @@ export async function diagnosePlantIssue(
       userId: actor.userId || null,
       guestToken: actor.guestToken || null,
       sourcePage: "/doctor",
-      intent: "general_question",
+      intent: "care_help",
       customNote: `หมอต้นไม้: ${input.plantNickname || "พืชมีปัญหา"} - ${input.duration || ""}`,
     });
     handoff = {

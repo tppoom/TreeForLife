@@ -36,7 +36,7 @@ export async function processAssistantChat(
         userId: actor.userId || null,
         guestToken: actor.guestToken || null,
         sourcePage: "/assistant",
-        intent: "general_question",
+        intent: "price",
         customNote: `AI Chat Handoff: ${query.slice(0, 100)}`,
       });
 

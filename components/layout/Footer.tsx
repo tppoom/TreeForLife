@@ -93,6 +93,54 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/collections"
+                  className="text-forest-700 dark:text-sand-300 hover:text-forest-950 dark:hover:text-sand-50 hover:underline transition"
+                >
+                  {t("nav.collections")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/assistant"
+                  className="text-forest-700 dark:text-sand-300 hover:text-forest-950 dark:hover:text-sand-50 hover:underline transition"
+                >
+                  {t("nav.assistant")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/doctor"
+                  className="text-forest-700 dark:text-sand-300 hover:text-forest-950 dark:hover:text-sand-50 hover:underline transition"
+                >
+                  {t("nav.doctor")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/quote"
+                  className="text-forest-700 dark:text-sand-300 hover:text-forest-950 dark:hover:text-sand-50 hover:underline transition"
+                >
+                  {t("nav.quote")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/community"
+                  className="text-forest-700 dark:text-sand-300 hover:text-forest-950 dark:hover:text-sand-50 hover:underline transition"
+                >
+                  {t("nav.community")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/club"
+                  className="text-forest-700 dark:text-sand-300 hover:text-forest-950 dark:hover:text-sand-50 hover:underline transition"
+                >
+                  {t("nav.club")}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/privacy"
                   className="text-forest-700 dark:text-sand-300 hover:text-forest-950 dark:hover:text-sand-50 hover:underline transition"
                 >

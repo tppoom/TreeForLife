@@ -5,6 +5,8 @@ export const metadata = {
   title: "จัดการคำขอใบเสนอราคาจัดสวน | TreeForLife Admin",
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminQuotesPage() {
   const initialQuotes = await getAllQuotes();
   return (

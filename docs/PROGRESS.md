@@ -1,31 +1,36 @@
 # TreeForLife — Project Progress & Status Report
 
-> **Current Phase:** Milestones 3 & 4 (Retention & Repurchase) Complete · Version 1.4.0 (see [`ROADMAP.md`](./ROADMAP.md))  
-> **Last Updated:** 2026-10-14  
+> **Current Phase:** Phase 2 (AI Suite) & Phase 3 (Business Scale) Complete · Version 2.0.0 (see [`ROADMAP.md`](./ROADMAP.md))  
+> **Last Updated:** 2026-10-21  
 > **Reference Spec:** [`docs/SPEC.md`](./SPEC.md)  
 > **Design Documents:**  
 > - Phase 1: [`docs/superpowers/specs/2026-09-08-phase1-implementation-design.md`](./superpowers/specs/2026-09-08-phase1-implementation-design.md)  
 > - Dual Version: [`docs/superpowers/specs/2026-09-28-dual-version-showcase-design.md`](./superpowers/specs/2026-09-28-dual-version-showcase-design.md)  
 > - Milestone 1: [`docs/superpowers/specs/2026-09-29-milestone1-hardening-pdpa-design.md`](./superpowers/specs/2026-09-29-milestone1-hardening-pdpa-design.md)  
 > - Milestone 2: [`docs/superpowers/specs/2026-09-29-milestone2-shop-cms-search-seo-design.md`](./superpowers/specs/2026-09-29-milestone2-shop-cms-search-seo-design.md)  
-> - Milestone 3 & 4: LINE Login, Reminders, PWA, Aftercare & Supplies Nudges
+> - Milestones 3 & 4: LINE Login, Reminders, PWA, Aftercare & Supplies Nudges  
+> - Phase 2 & 3: [`docs/superpowers/specs/2026-10-21-phase2-3-ai-community-scale-design.md`](./superpowers/specs/2026-10-21-phase2-3-ai-community-scale-design.md)
 
 ---
 
 ## 1. Executive Summary
 
-TreeForLife has completed **Phase 1 Core Platform**, **Dual-Version Showcase (v1.1.0)**, **Milestone 1: Production Hardening & PDPA Compliance (v1.2.0)**, **Milestone 2: Shop Operations & Discoverability (v1.3.0)**, and **Milestones 3 & 4: Retention & Repurchase (v1.4.0)**:
+TreeForLife has completed **Phase 1 Core Platform**, **Dual-Version Showcase (v1.1.0)**, **Milestone 1: Production Hardening & PDPA Compliance (v1.2.0)**, **Milestone 2: Shop Operations & Discoverability (v1.3.0)**, **Milestones 3 & 4: Retention & Repurchase (v1.4.0)**, and now **Phase 2 (AI Suite) & Phase 3 (Business Scale) (v2.0.0)**:
 - **v1.0.0:** Boutique Plant Catalog (30 species), Thai 3-Season Care Scheduler, My Garden wizard, Daily Tasks, and LINE OA handoff.
 - **v1.1.0:** Dual-Version Showcase (`NEXT_PUBLIC_APP_MODE=production` vs `demo`), gating role switchers, and introducing the Showcase Hub (`/demo`) with interactive prototypes across Phase 1, Phase 2, and Phase 3.
 - **v1.2.0:** Production-grade security hardening: actor extraction (`x-guest-token`), plant ownership verification (`requireOwner` returning 404 anti-enumeration), database rate limiting (`rate_limits` table returning 429), Zod validation schemas, HTTP security headers, botanical error boundaries, bilingual PDPA privacy policy (`/privacy`), terms of service (`/terms`), and data portability/erasure APIs with garden reset.
 - **v1.3.0:** Shop Operations & Discoverability: PostgreSQL trigram fuzzy Thai search (`pg_trgm`) with normalization and fallback recommendations, 8 SEO Botanical Collection Hubs (`/collections/*`) with Schema.org JSON-LD (FAQPage + ItemList) generated statically (SSG), and a full-featured mobile-first Shop Admin Catalog CMS (`/admin/species/*`) with direct cloud photo upload to Supabase Storage (`species-media` bucket) and automatic local mock fallback.
-- **v1.4.0:** Retention & Repurchase:
-  - **F02 LINE Login & Sessions:** PKCE OAuth 2.1 authentication with `tfl_oauth` cookie, secure 90-day HS256 JWT session cookie (`tfl_session`), automatic guest plant merging (`/api/garden/merge`), and user profile management (`/account`).
-  - **F03 Care Reminders & PWA:** Web Push API (`/api/notify/subscribe`), LINE Messaging API push daily digest with rich Flex Message format, daily cron task generator (`/api/cron/generate-tasks`), reminder sender (`/api/cron/send-reminders`), seasonal schedule recalculator (`/api/cron/season-recalc`), task cleanup job (`/api/cron/cleanup`), and PWA Service Worker (`/sw.js`) with Web App Manifest (`manifest.webmanifest`).
-  - **F06 Aftercare Check-ins:** Automated 3-day, 14-day, and 30-day post-purchase check-ins (`aftercare_checkins`) with shop wisdom for healthy plants and 1-tap LINE consultation handoff (`TFL-XXXX`) with plant history for struggling plants.
-  - **F08 Supplies & Repotting Nudges:** Smart context-aware supply suggestions (pot upsizing `+2"`, custom nursery soil mix, seasonal fertilizer formulas) with one-click LINE inquiry creation and dismiss tracking (`nudge_dismissed_at`).
+- **v1.4.0:** Retention & Repurchase: PKCE LINE Login & sessions, Web Push & LINE Flex Message reminders, Vercel cron jobs, automated 3/14/30-day post-purchase check-ins, and contextual supplies/repotting nudges.
+- **v2.0.0 (Phase 2 & 3 Complete):**
+  - **F05 AI Shop Assistant (`/assistant`):** 24/7 botanical assistant with Thai climate context, strict no-price rule, and 1-tap LINE handoff with `TFL-XXXX` ref code.
+  - **F07 Plant Doctor Vision (`/doctor`):** Client-side canvas photo compression (≤1024px), 3-question symptom survey, confidence score, recovery steps, and LINE consultation handoff.
+  - **F09 Space Planner & Budget Recommender (`/planner`, `/budget`):** Balcony/living room layout recommender and budget bundle builder.
+  - **AI Budget & Kill Switch (`/admin/ai-budget`):** Per-user daily quotas, monthly cost ceiling in THB, emergency kill switch.
+  - **F10 Landscape Quote System (`/quote`, `/admin/quotes`):** Multi-step landscape inquiry flow and admin review portal.
+  - **F11 Community Board (`/community`):** Plant showcase board with photo cards, likes, and tip sharing.
+  - **F12 Green Club Loyalty (`/club`):** Care streak points, tier badges, and reward redemption.
 
-All 284 automated unit/integration tests across 33 test files and Next.js 15 production builds compile cleanly with zero TypeScript errors.
+All 331 automated unit/integration tests across 43 test files pass cleanly (100% green) and Next.js 15 production build compiles 60 routes with zero errors.
 
 ---
 
@@ -33,19 +38,16 @@ All 284 automated unit/integration tests across 33 test files and Next.js 15 pro
 
 | Metric | Result | Target | Status |
 |---|---|---|---|
-| **Automated Tests** | **284 passed / 284 total** (33 test files) | 100% passing | ✅ Exceeded |
-| **Next.js 15 App Router Routes** | **44 routes compiled** (0 TS errors, clean build) | 44 routes | ✅ Complete |
-| **SEO Botanical Collections** | **8 SSG collections** (with ItemList & FAQ JSON-LD) | 8 collections | ✅ Complete |
-| **LINE Login & Sessions** | PKCE OAuth 2.1 + 90-day HS256 JWT + Auto Guest Merge | RFC 7636 | ✅ Complete |
-| **Notification Engine** | Web Push + LINE Flex Message Push + Vercel Cron (4 jobs) | ≤ 1 msg/day | ✅ Complete |
-| **Post-Purchase Aftercare** | 3d / 14d / 30d check-ins + Nursery wisdom / LINE Ref | 100% automated | ✅ Complete |
-| **Supplies & Repot Nudges** | Pot upsizing (+2") + Soil Mix + Seasonal Fertilizer | Smart Contextual | ✅ Complete |
+| **Automated Tests** | **331 passed / 331 total** (43 test files) | 100% passing | ✅ Exceeded |
+| **Next.js 15 App Router Routes** | **60 routes compiled** (0 TS errors, clean build) | 60 routes | ✅ Complete |
+| **AI Suite Features** | Assistant (`/assistant`), Doctor (`/doctor`), Planner (`/planner`), Budget (`/budget`) | 4 full features | ✅ Complete |
+| **AI Budget Protection** | Monthly ceiling in THB + Rate limit + Emergency Kill Switch (`/admin/ai-budget`) | 100% guarded | ✅ Complete |
+| **Landscape Quotes Flow** | Quote Request (`/quote`) + Admin Review (`/admin/quotes`) | 2 surfaces | ✅ Complete |
+| **Community & Loyalty** | Community Board (`/community`) + Green Club (`/club`) | 2 surfaces | ✅ Complete |
 | **First Load Shared JS Bundle** | **105 kB** | < 150 kB | ✅ Optimal |
 | **Curated Boutique Thai Species** | **30 species** (with media, care, problems + CMS CRUD) | 30 species | ✅ Complete |
-| **Database Trigram & DDL Parity** | `pg_trgm` GIN index + dual Drizzle/SQL schema parity | Strict 1-to-1 | ✅ Verified |
-| **Storage Provider Abstraction** | Supabase Storage (`species-media`) + Local Mock | Dual-mode | ✅ Verified |
-| **Bilingual Dictionary & PDPA** | Full Thai (`th`) & English (`en`) dictionary + PDPA | Dual locale | ✅ Complete |
-| **Production Security Baseline** | Ownership + Rate limit + Zod + Security Headers | OWASP / PDPA | ✅ Verified |
+| **Dual DDL Parity** | `db/schema.ts` ↔ `lib/db/schema-ddl.ts` strict parity | Strict 1-to-1 | ✅ Verified |
+| **Offline / Test Stability** | OpenRouter & Supabase automatic deterministic mock fallback | 0 cloud cost in CI | ✅ Verified |
 
 ---
 
