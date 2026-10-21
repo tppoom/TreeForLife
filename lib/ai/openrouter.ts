@@ -5,11 +5,12 @@ import type {
   AiFeature,
 } from "./types";
 
-export const DEFAULT_TEXT_MODEL = "google/gemini-2.0-flash-001";
-export const DEFAULT_VISION_MODEL = "google/gemini-2.0-flash-001";
+export const DEFAULT_TEXT_MODEL = process.env.OPENROUTER_MODEL || "google/gemini-2.5-flash";
+export const DEFAULT_VISION_MODEL = process.env.OPENROUTER_VISION_MODEL || "google/gemini-2.5-flash";
 
 // Approximate rates per million tokens (USD)
 const MODEL_PRICING_USD: Record<string, { prompt: number; completion: number }> = {
+  "google/gemini-2.5-flash": { prompt: 0.10, completion: 0.40 },
   "google/gemini-2.0-flash-001": { prompt: 0.10, completion: 0.40 },
   "openai/gpt-4o-mini": { prompt: 0.15, completion: 0.60 },
   "anthropic/claude-3.5-haiku": { prompt: 0.80, completion: 4.00 },
